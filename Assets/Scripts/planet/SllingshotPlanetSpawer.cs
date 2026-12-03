@@ -1,13 +1,13 @@
 using UnityEngine;
 
-public class SllingshotPlanetSpawer : Planet
+public class SllingshotPlanetSpawer : ATeam, IPlanet
 {
     [SerializeField] private float spawnRate;
     [SerializeField] private SlingshotPlanet slingshotPlanetPrefab;
 
     void Start()
     {
-        InvokeRepeating(nameof(SpawnSlingshotPlanet), spawnRate, spawnRate);
+        InvokeRepeating("SpawnSlingshotPlanet", spawnRate, spawnRate);
     }
 
     private void SpawnSlingshotPlanet()

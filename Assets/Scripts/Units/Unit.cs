@@ -7,7 +7,7 @@ public class Unit : ATeam, IDamageable
     protected Transform target;
     [SerializeField] protected float acceleration;
     [SerializeField] protected float maxSpeed;
-    [SerializeField] protected int hp;
+    [SerializeField] protected int pv;
     [SerializeField] protected int damage;
     protected float currentMoveSpeed;
 
@@ -47,9 +47,9 @@ public class Unit : ATeam, IDamageable
 
     public void TakeDamage(int dmg)
     {
-        hp -= dmg;
+        pv -= dmg;
         currentMoveSpeed -= dmg;
-        if (hp <= 0)
+        if (pv <= 0)
         {
             Destroy(gameObject);
         }
@@ -57,10 +57,6 @@ public class Unit : ATeam, IDamageable
 
     public void HealHp(int heal)
     {
-        hp += heal;
-    }
-    public int GetHp()
-    {
-        return hp;
+        pv += heal;
     }
 }

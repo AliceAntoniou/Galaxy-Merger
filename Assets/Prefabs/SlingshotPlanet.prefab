@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 3568971598086940213}
   - component: {fileID: 6701377406043191978}
   - component: {fileID: 6648502521599353826}
-  - component: {fileID: 4099324153341664349}
   m_Layer: 6
   m_Name: SlingshotPlanet
   m_TagString: Untagged
@@ -53,7 +52,7 @@ MonoBehaviour:
   detectionRange: 6
   acceleration: 0.01
   maxSpeed: 1
-  hp: 5
+  pv: 5
   damage: 3
   range: 3
   atkSpeed: 1
@@ -119,7 +118,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 4
+  m_Constraints: 0
 --- !u!212 &6648502521599353826
 SpriteRenderer:
   serializedVersion: 2
@@ -179,18 +178,3 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &4099324153341664349
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2350326123405605981}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 704348e21711b054fb46b8f791920ecd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Multi_1.NetworkEntity
-  ShowTopMostFoldoutHeaderGroup: 1
-  Type: 11
-  stardustPerSecond: 0

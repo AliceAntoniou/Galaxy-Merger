@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class AsteroidBelt : Planet
+public class AsteroidBelt : ATeam, IPlanet
 {
     [SerializeField] private float spawnRate;
     [SerializeField] private Asteroid asteroidPrefab;

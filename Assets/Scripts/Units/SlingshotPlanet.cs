@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class SlingshotPlanet : Unit
+public class SlingshotPlanet : Unit, IPlanet
 {
     [SerializeField] private float range;
     [SerializeField] private float atkSpeed;

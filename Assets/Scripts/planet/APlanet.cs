@@ -1,20 +1,18 @@
 using UnityEngine;
 
-public class Planet : ATeam
+public interface IPlanet
 {
-    private Type type;
-    public enum Type
+    //[Header("Planets Prefabs")]
+    //[SerializeField] public const AsteroidBelt asteroidBeltPrefab = Resources.Load("Assets/Prefabs/Asteroid belt.prefab") as AsteroidBelt;
+
+    public enum planetTypes
     {
-        asteroidBelt,
-        iceBelt,
-        slingshotPlanet
+        asteroidBelt
     }
-    public Type GetPlanetType()
-    {
-        return type;
-    }
-    public void SetPlanetType(Type newType)
-    {
-        type = newType;
-    }
+
+    //static public IPlanet GetPlanet(planetTypes type)
+    //{
+    //    if (type == planetTypes.asteroidBelt) { return asteroidBeltPrefab; }
+    //    return null;
+    //}
 }
