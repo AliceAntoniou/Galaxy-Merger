@@ -8,7 +8,7 @@ public class MainMenuEvent : MonoBehaviour
     #region Variables
     private UIDocument document;
     private VisualElement buttonWrapper;
-    private VisualElement settingsButtons;
+    private VisualElement _settingsButtons;
     private Button playButton;
     private Button settingsButton;
     private Button exitButton;
@@ -26,16 +26,18 @@ public class MainMenuEvent : MonoBehaviour
         document = GetComponent<UIDocument>();
 
         buttonWrapper = document.rootVisualElement.Q<VisualElement>("Buttons");
+        Debug.Log(buttonWrapper);
         settingsButton = document.rootVisualElement.Q<Button>("SettingsButton");
         playButton = document.rootVisualElement.Q<Button>("PlayButton");
         exitButton = document.rootVisualElement.Q<Button>("ExitButton");
 
         settingsButton.clicked += SettingsButtonOnClicked;
         playButton.RegisterCallback<ClickEvent>(OnPlayGameClick);
+        
+        _settingsButtons = settingsButtonTemplate.CloneTree();
+        Debug.Log(_settingsButtons);
 
-        settingsButtons = settingsButtonTemplate.CloneTree();
-
-        var BackButton = settingsButtons.Q<Button>("BackButton");
+        var BackButton = _settingsButtons.Q<Button>("BackButton");
         BackButton.clicked += BackButtonOnClicked;
 
         menuButtons = document.rootVisualElement.Query<Button>().ToList();
@@ -47,9 +49,11 @@ public class MainMenuEvent : MonoBehaviour
     #endregion
 
     #region OnDisable
-    private void OnDisable()
+    private void OnDisable()    
     {
-        button.UnregisterCallback<ClickEvent>(OnPlayGameClick);
+        playButton.UnregisterCallback<ClickEvent>(OnPlayGameClick);
+        settingsButton.UnregisterCallback<ClickEvent>(OnSettingsClick);
+        exitButton.UnregisterCallback<ClickEvent>(OnExitClick);
 
         for (int i = 0;i < menuButtons.Count;i++)
         {
@@ -64,6 +68,16 @@ public class MainMenuEvent : MonoBehaviour
         Debug.Log("button pressed (Play)");
     }
 
+    private void OnSettingsClick(ClickEvent evt)
+    {
+        Debug.Log("button pressed (Settings)");
+    }
+
+    private void OnExitClick(ClickEvent evt)
+    {
+        Debug.Log("button pressed (Exit)");
+    }
+
     private void OnAllButtonsClick(ClickEvent evt)
     {
         audioSource.Play();
@@ -72,7 +86,7 @@ public class MainMenuEvent : MonoBehaviour
     private void SettingsButtonOnClicked()
     {
         buttonWrapper.Clear();
-        buttonWrapper.Add(settingsButtons);
+        buttonWrapper.Add(_settingsButtons);
     }
 
     private void BackButtonOnClicked()
