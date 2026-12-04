@@ -66,8 +66,8 @@ Material:
     - _SmallStarAmount: 0.85
     - _SmallStarDensity: 80
     - _SmallStarTwinkleSpeed: 3
-    - _Speed: 0.04
-    - _WarpStrength: 0.5
+    - _Speed: 0.05
+    - _WarpStrength: 0.6
     m_Colors:
     - _ColorA: {r: 1, g: 0.017125895, b: 0, a: 1}
     - _ColorB: {r: 1, g: 0.19515024, b: 0, a: 1}

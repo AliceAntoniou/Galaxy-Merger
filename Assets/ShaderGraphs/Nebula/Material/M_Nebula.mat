@@ -62,12 +62,12 @@ Material:
     - _NoiseScale: 2
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Scale: 5
+    - _Scale: 4
     - _SmallStarAmount: 0.85
     - _SmallStarDensity: 80
     - _SmallStarTwinkleSpeed: 3
     - _Speed: 0.04
-    - _WarpStrength: 0.5
+    - _WarpStrength: 0.8
     m_Colors:
     - _ColorA: {r: 0.25, g: 0, b: 1, a: 1}
     - _ColorB: {r: 1, g: 0, b: 0.25, a: 1}
