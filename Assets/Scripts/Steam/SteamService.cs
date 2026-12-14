@@ -2,7 +2,7 @@ using System;
 using Steamworks;
 using UnityEngine;
 
-namespace Multi_1
+namespace Steam
 {
     /// <summary>
     /// Initialises Steamworks (Facepunch.Steamworks) and pumps its callbacks on the main thread.

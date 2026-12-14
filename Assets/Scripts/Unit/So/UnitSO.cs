@@ -1,4 +1,4 @@
-using Multi_1;
+using Network;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "UnitSO", menuName = "Scriptable Objects/UnitSO")]

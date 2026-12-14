@@ -2,7 +2,7 @@ using Steamworks;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Multi_1
+namespace Steam
 {
     /// <summary>Scroll list of Steam friends with an "Invite" button. Auto-refreshes when a friend's status changes.</summary>
     public class FriendsListUI : MonoBehaviour

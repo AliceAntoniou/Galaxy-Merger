@@ -1869,7 +1869,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1384049873}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 671457f51190f8c4ba017dd6e88978eb, type: 3}
+  m_Script: {fileID: 11500000, guid: 6103c2e5e8e69cd4bb60947a07d62905, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Multi_1.MainMenuNetworkUI
   soloButton: {fileID: 21909163}
@@ -2084,16 +2084,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 1561892382}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9f48907a96b2b20438a7bd36dc719ff9, type: 3}
+  m_Script: {fileID: 11500000, guid: 083b50633a0f5f5459e7f57da2165291, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Multi_1.FriendsListUI
   content: {fileID: 115829565}
-  entryPrefab: {fileID: 6119990098207813987, guid: cba03927865c61d479fe18c156d3aed1, type: 3}
+  entryPrefab: {fileID: 6119990098207813987, guid: d15bbbd58befa5240abb970c98041719, type: 3}
   refreshButton: {fileID: 601809647}
   onlyOnline: 0
-  _dirty: 0
-  _dirtyTime: 0
-  _subscribed: 0
 --- !u!114 &1561892385
 MonoBehaviour:
   m_ObjectHideFlags: 0

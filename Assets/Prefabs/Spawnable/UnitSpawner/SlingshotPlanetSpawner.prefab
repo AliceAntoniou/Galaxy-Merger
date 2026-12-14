@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3717248470
+  GlobalObjectIdHash: 2754744859
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -109,7 +109,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 1, g: 0.6470588, b: 0, a: 0.78431374}
@@ -130,7 +130,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 4776992712810072776}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 704348e21711b054fb46b8f791920ecd, type: 3}
+  m_Script: {fileID: 11500000, guid: 766fb1b1c1b1c874a9b488606b3ab562, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Multi_1.NetworkEntity
   ShowTopMostFoldoutHeaderGroup: 1
@@ -145,10 +145,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 4776992712810072776}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 82b0fdb1318f79345b81d23d6fa115f4, type: 3}
+  m_Script: {fileID: 11500000, guid: 5364de5dc17778948adeac62139b69af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SllingshotPlanetSpawer2
   ShowTopMostFoldoutHeaderGroup: 1
   unitType: 11
-  spawnRate: 1
-  spawnPoint: {fileID: 0}
+  spawnRate: 5
+  spawnPoint: {fileID: 4348117807819342027}

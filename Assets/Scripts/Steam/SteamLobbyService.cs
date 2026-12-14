@@ -4,7 +4,7 @@ using Steamworks;
 using Steamworks.Data;
 using UnityEngine;
 
-namespace Multi_1
+namespace Steam
 {
     /// <summary>
     /// Wraps the Steam lobby used as "waiting room": friends are invited into the lobby,

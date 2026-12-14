@@ -54,9 +54,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 4328548416899537728}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d03b6da58242d994680d5eeea24d7454, type: 3}
+  m_Script: {fileID: 11500000, guid: 805684cec7e89f84f94245f3192f5204, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridManager2
   tilePrefab: {fileID: 5832086324856548157, guid: 91788a5f91c319147bd6eb587187c039, type: 3}
-  centerDistance: 2
+  centerDistance: 0
   startingTileNumber: 6

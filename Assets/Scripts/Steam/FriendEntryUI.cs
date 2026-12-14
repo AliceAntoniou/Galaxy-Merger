@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Multi_1
+namespace Steam
 {
     /// <summary>One row: avatar, name, status, Invite button.</summary>
     public class FriendEntryUI : MonoBehaviour

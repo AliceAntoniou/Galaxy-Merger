@@ -129,9 +129,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 2184025601203825417}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 704348e21711b054fb46b8f791920ecd, type: 3}
+  m_Script: {fileID: 11500000, guid: 766fb1b1c1b1c874a9b488606b3ab562, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Multi_1.NetworkEntity
   ShowTopMostFoldoutHeaderGroup: 1
-  Type: 2
+  Type: 0
   stardustPerSecond: 0

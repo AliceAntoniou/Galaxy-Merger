@@ -1,4 +1,4 @@
-namespace Multi_1
+namespace Network
 {
     public enum EntityType
     {

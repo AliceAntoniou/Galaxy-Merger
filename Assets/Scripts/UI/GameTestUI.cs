@@ -1,10 +1,11 @@
 using System.Text;
+using Network;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-namespace Multi_1
+namespace UI
 {
     /// <summary>
     /// Minimal in-game panel to test the netcode: shows every black hole (slot, AI/human, size, stardust),

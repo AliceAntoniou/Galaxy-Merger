@@ -1,7 +1,7 @@
 using Unity.Netcode;
 using UnityEngine;
 
-namespace Multi_1
+namespace Network
 {
     /// <summary>Add to every spawnable prefab (also add a NetworkObject, and a NetworkTransform on units).</summary>
     public class NetworkEntity : NetworkBehaviour

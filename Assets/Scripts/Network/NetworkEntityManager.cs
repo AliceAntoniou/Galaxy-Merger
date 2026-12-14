@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 
-namespace Multi_1
+namespace Network
 {
     [Serializable]
     public class EntityDefinition

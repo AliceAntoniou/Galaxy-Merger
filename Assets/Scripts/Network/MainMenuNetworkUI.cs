@@ -1,9 +1,10 @@
 using System.Text;
+using Steam;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Multi_1
+namespace Network
 {
     /// <summary>
     /// Example glue between the main menu and NetworkSessionManager.

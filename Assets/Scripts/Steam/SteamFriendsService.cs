@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 using Steamworks;
 using UnityEngine;
 
-namespace Multi_1
+namespace Steam
 {
     public struct FriendEntry
     {

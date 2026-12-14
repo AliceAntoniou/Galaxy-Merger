@@ -247,8 +247,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 5832086324856548157}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e4975cb08b716b1439cd98a26a222ad4, type: 3}
+  m_Script: {fileID: 11500000, guid: 071960588b80245408d143b58e84b61f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tile
   entityType: 0
+  useOnMouseDown: 1
   gridPosition: {x: 0, y: 0, z: 0}

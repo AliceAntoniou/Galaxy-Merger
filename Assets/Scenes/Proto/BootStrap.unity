@@ -165,7 +165,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 256820034}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eee7d071051787644814f4e069f2e9be, type: 3}
+  m_Script: {fileID: 11500000, guid: 4ae910f748d0b1f42b207889d5471b48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Multi_1.NetworkSessionManager
   networkManager: {fileID: 256820040}
@@ -184,7 +184,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 256820034}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d29cd3e4a7b32864b961f77cbdeabb2a, type: 3}
+  m_Script: {fileID: 11500000, guid: 3e7258c3ca9f9de47a28b2ee81ebc9d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Multi_1.SteamLobbyService
 --- !u!114 &256820038
@@ -196,7 +196,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 256820034}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9c1964d91b32a4442a113f1e77165b11, type: 3}
+  m_Script: {fileID: 11500000, guid: 0cbc861daabdbed49bd95a4fbad37a25, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Multi_1.SteamService
   appId: 480
@@ -297,7 +297,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 378724656}
-  - component: {fileID: 378724655}
+  - component: {fileID: 378724657}
   m_Layer: 0
   m_Name: Loader
   m_TagString: Untagged
@@ -305,19 +305,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &378724655
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 378724654}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9dda3bea0083ae2479fe139e06df96e7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Multi_1.BootstrapLoader
-  firstScene: MainMenu
 --- !u!4 &378724656
 Transform:
   m_ObjectHideFlags: 0
@@ -333,6 +320,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &378724657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 378724654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19b5dfda29eac2e43ab042c3091e9065, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Multi_1.BootstrapLoader
+  firstScene: MainMenu
 --- !u!1 &662013731
 GameObject:
   m_ObjectHideFlags: 0
