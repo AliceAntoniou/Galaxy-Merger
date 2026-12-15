@@ -178,4 +178,9 @@ public class BlackHoleBefore : ATeamBefore, IDamageable
     {
         return stardust;
     }
+
+    public bool IsPlayer()
+    {
+        throw new NotImplementedException();
+    }
 }

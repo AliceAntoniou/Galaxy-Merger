@@ -48,7 +48,8 @@ public class SpawnableUnit : NetworkBehaviour, IDamageable
 
     private NetworkEntity entity;
     private Rigidbody2D rb;
-    private bool isDead;
+    private bool isDead = false;
+    private bool isAttackingPlayer = false;
 
     private BlackHole enemyBlackHole;
     private SpawnableUnit nearestEnemyUnit;
@@ -67,7 +68,7 @@ public class SpawnableUnit : NetworkBehaviour, IDamageable
         rb = GetComponent<Rigidbody2D>();
         if (unitCollider == null) unitCollider = GetComponent<Collider2D>();
 
-        rb.gravityScale = 0f;     // top-down
+        rb.gravityScale = 0f;
         rb.linearDamping = 0f;
 
         unitType = unitSO.unitType;
@@ -117,7 +118,11 @@ public class SpawnableUnit : NetworkBehaviour, IDamageable
         {
             nextAttack = Time.time + 1f / Mathf.Max(0.01f, atkSpeed);
             attackTarget.TakeDamage(damage);       // TODO: projectile instead of an instant hit
-            Debug.Log($"Attack target HP: {attackTarget.GetHp()}");
+            Debug.Log($"Attack target HP: {attackTarget.GetHp()}" + " isPlayer: " + attackTarget.IsPlayer() + " name: " + attackTarget);
+            if (attackTarget.IsPlayer())
+            {
+                isAttackingPlayer = true;
+            }
             if (isDead) return;
         }
 
@@ -204,12 +209,19 @@ public class SpawnableUnit : NetworkBehaviour, IDamageable
     /// <summary>Closest enemy unit within attack range, otherwise the enemy black hole if it is in range.</summary>
     private IDamageable GetAttackTarget(Vector2 pos)
     {
-        if (nearestEnemyUnit != null && DistanceTo(nearestEnemyUnit.unitCollider, pos) <= range)
+        float distNearestEnemyUnit = nearestEnemyUnit != null ? DistanceTo(nearestEnemyUnit.unitCollider, pos) : float.MaxValue;
+        float distEnemyBlackHole = enemyBlackHole != null ? DistanceTo(enemyBlackHole.GetComponent<Collider2D>(), pos) : float.MaxValue;
+
+        if (distNearestEnemyUnit < distEnemyBlackHole && distNearestEnemyUnit <= range && !isAttackingPlayer)
+        {
             return nearestEnemyUnit;
-
-        if (enemyBlackHole != null && DistanceTo(enemyBlackHole.GetComponent<Collider2D>(), pos) <= range)
+        }
+        
+        if (distEnemyBlackHole <= range)
+        {
             return enemyBlackHole;
-
+        }
+         
         return null;
     }
 
@@ -255,6 +267,11 @@ public class SpawnableUnit : NetworkBehaviour, IDamageable
     public int GetHp()
     {
         return health.Value;
+    }
+
+    public bool IsPlayer()
+    {
+        return false;
     }
 
     private void Die()

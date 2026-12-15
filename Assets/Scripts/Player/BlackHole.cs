@@ -253,6 +253,11 @@ public class BlackHole : NetworkBehaviour, IDamageable
             return stardustNet.Value;
         }
 
+        public bool IsPlayer()
+        {
+            return true;
+        }
+
         public int GetSize()
         {
             return sizeNet.Value;
