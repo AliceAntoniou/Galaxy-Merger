@@ -48,8 +48,8 @@ public class SpawnableUnit : NetworkBehaviour, IDamageable
 
     private NetworkEntity entity;
     private Rigidbody2D rb;
-    private bool isDead = false;
-    private bool isAttackingPlayer = false;
+    private bool isDead;
+    private bool isAttackingEnemy = false;
 
     private BlackHole enemyBlackHole;
     private SpawnableUnit nearestEnemyUnit;
@@ -114,15 +114,20 @@ public class SpawnableUnit : NetworkBehaviour, IDamageable
 
         // --- attack (range units) ---
         IDamageable attackTarget = IsRanged ? GetAttackTarget(pos) : null;
+        
+        Debug.Log(attackTarget != null ? $"Attack target: {attackTarget.GetType().Name}" : "No attack target");
+        
         if (attackTarget != null && Time.time >= nextAttack)
         {
             nextAttack = Time.time + 1f / Mathf.Max(0.01f, atkSpeed);
             attackTarget.TakeDamage(damage);       // TODO: projectile instead of an instant hit
-            Debug.Log($"Attack target HP: {attackTarget.GetHp()}" + " isPlayer: " + attackTarget.IsPlayer() + " name: " + attackTarget);
+            Debug.Log($"Attack target HP: {attackTarget.GetHp()}");
+
             if (attackTarget.IsPlayer())
             {
-                isAttackingPlayer = true;
+                isAttackingEnemy = true;
             }
+            
             if (isDead) return;
         }
 
@@ -211,17 +216,13 @@ public class SpawnableUnit : NetworkBehaviour, IDamageable
     {
         float distNearestEnemyUnit = nearestEnemyUnit != null ? DistanceTo(nearestEnemyUnit.unitCollider, pos) : float.MaxValue;
         float distEnemyBlackHole = enemyBlackHole != null ? DistanceTo(enemyBlackHole.GetComponent<Collider2D>(), pos) : float.MaxValue;
-
-        if (distNearestEnemyUnit < distEnemyBlackHole && distNearestEnemyUnit <= range && !isAttackingPlayer)
-        {
-            return nearestEnemyUnit;
-        }
         
+        if (distNearestEnemyUnit <= range && !isAttackingEnemy)
+            return nearestEnemyUnit;
+
         if (distEnemyBlackHole <= range)
-        {
             return enemyBlackHole;
-        }
-         
+        
         return null;
     }
 
