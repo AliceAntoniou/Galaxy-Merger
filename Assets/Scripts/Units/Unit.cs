@@ -35,6 +35,11 @@ public class Unit : ATeam, IDamageable
         {
             target = blackhole.GetEnemyBlackHole().transform;
         }
+        if (Vector3.Distance(transform.position, blackhole.GetEnemyBlackHole().transform.position) < detectionRange)
+        {
+            target = blackhole.GetEnemyBlackHole().transform;
+            return;
+        }
         foreach (Collider2D col in cols)
         {
             Vector3 point = col.ClosestPoint(transform.position);
