@@ -1,17 +1,22 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-//a tutorial was used, credit: https://youtu.be/H7pjj1K91HE?si=En05OtRZjK--y1TA
+//a tutorial was used for the camera's movement, credit: https://youtu.be/H7pjj1K91HE?si=En05OtRZjK--y1TA
 
 public class DragCamera : MonoBehaviour
 {
+    [Header("--- References ---")]
+    [SerializeField] Camera mainCamera; [Space]
+    [Header("--- Values ---")]
+    [SerializeField] float minZoom = 1;
+    [SerializeField] float maxZoom = 10;
+    private float zoomModifier = 1;
+
 
     private Vector3 origin;
     private Vector3 difference;
 
     private bool isDragging;
-
-    [SerializeField] Camera mainCamera;
 
     private void Awake()
     {
@@ -23,6 +28,12 @@ public class DragCamera : MonoBehaviour
         if (context.started) origin = GetMousePosition();
 
         isDragging = context.started || context.performed;
+    }
+
+    public void OnScroll(InputAction.CallbackContext context)
+    {
+        mainCamera.orthographicSize = Mathf.Clamp(mainCamera.orthographicSize + zoomModifier * -context.ReadValue<float>(), 
+                                                  minZoom, maxZoom);
     }
 
     private void LateUpdate()
