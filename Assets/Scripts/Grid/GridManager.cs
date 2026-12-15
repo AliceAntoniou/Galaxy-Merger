@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using static UnityEditor.PlayerSettings;
 
 [RequireComponent(typeof(Grid))]
 public class GridManager : ATeam
@@ -130,6 +129,19 @@ public class GridManager : ATeam
     {
         if (!IsCellEmpty(pos)) return;
 
+        if (type == CelestialObject.Type.StarSystem)
+        {
+            foreach (var obj in blackhole.celestialObjects)
+            {
+                if (GetTileDistance(grid.WorldToCell(pos), grid.WorldToCell(obj.transform.position)) > 1) continue;
+                if (obj.GetCelestialType() == CelestialObject.Type.StellarNurseries)
+                {
+                    blackhole.SpawnCelestialObject(CelestialObject.Type.StarSystem, pos);
+                    return;
+                }
+            }
+            return;
+        }
         blackhole.SpawnCelestialObject(type, pos);
     }
     public void SpawnPlanet(StarSystem star, Planet.Type type)

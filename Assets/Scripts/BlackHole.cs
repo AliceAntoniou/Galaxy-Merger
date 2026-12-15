@@ -10,7 +10,6 @@ public class BlackHole : ATeam, IDamageable
     [SerializeField] private int size;
     [Header("Resources")]
     [SerializeField] public int stardust;
-    [SerializeField] public int protoStars;
     [Space]
     [SerializeField] public CelestialObject.Type interfaceType;
     [SerializeField] public Planet.Type interfacePlanettype;
@@ -57,7 +56,7 @@ public class BlackHole : ATeam, IDamageable
 
     public StarSystem SpawnStarSystem(Vector2 pos)
     {
-        if (protoStars < 1 || starSystemStardustPrice >= stardust) return null;
+        if (starSystemStardustPrice >= stardust) return null;
 
         StarSystem star = Instantiate(starSystemPrefab);
         star.transform.position = pos;
@@ -67,7 +66,6 @@ public class BlackHole : ATeam, IDamageable
         star.SetCelestialType(CelestialObject.Type.StarSystem);
 
         celestialObjects.Add(star);
-        protoStars -= 1;
         stardust -= starSystemStardustPrice;
         starSystemStardustPrice += (int)(starSystemStardustPrice * priceAugmentation);
         return star;
@@ -93,7 +91,7 @@ public class BlackHole : ATeam, IDamageable
         stellarNursery.transform.position = pos;
         stellarNursery.blackhole = this;
         stellarNursery.SetTeam(team);
-        stellarNursery.SetCelestialType(CelestialObject.Type.Nebula);
+        stellarNursery.SetCelestialType(CelestialObject.Type.StellarNurseries);
 
         celestialObjects.Add(stellarNursery);
         stardust -= stellarNurseryStardustPrice;
