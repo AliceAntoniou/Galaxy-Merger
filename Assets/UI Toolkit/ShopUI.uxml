@@ -11,7 +11,7 @@
                         </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:Label text="Description" name="UnitDescription" style="background-color: rgb(122, 122, 122); -unity-text-align: upper-center;"/>
-                    <ui:Button text="Buy&#10;" name="UnitBuyButton" style="background-color: rgb(122, 122, 122); white-space: nowrap; width: auto; -unity-text-align: middle-center;"/>
+                    <ui:Button text="Buy&#10;" name="AsteroidBeltBuyButton" style="background-color: rgb(122, 122, 122); white-space: nowrap; width: auto; -unity-text-align: middle-center;"/>
                 </ui:VisualElement>
                 <ui:VisualElement name="ShopSlot" style="flex-grow: 0; background-color: rgb(197, 197, 197); width: 230px; max-width: 230px;">
                     <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
@@ -22,7 +22,7 @@
                         </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:Label text="Description" name="UnitDescription" style="background-color: rgb(122, 122, 122); -unity-text-align: upper-center;"/>
-                    <ui:Button text="Buy&#10;" name="UnitBuyButton" style="background-color: rgb(122, 122, 122); white-space: nowrap; width: auto; -unity-text-align: middle-center;"/>
+                    <ui:Button text="Buy&#10;" name="FrozenBeltBuyButton" style="background-color: rgb(122, 122, 122); white-space: nowrap; width: auto; -unity-text-align: middle-center;"/>
                 </ui:VisualElement>
                 <ui:VisualElement name="ShopSlot" style="flex-grow: 0; background-color: rgb(197, 197, 197); width: 230px; max-width: 230px;">
                     <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
@@ -33,14 +33,14 @@
                         </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:Label text="Description" name="UnitDescription" style="background-color: rgb(122, 122, 122); -unity-text-align: upper-center;"/>
-                    <ui:Button text="Buy&#10;" name="UnitBuyButton" style="background-color: rgb(122, 122, 122); white-space: nowrap; width: auto; -unity-text-align: middle-center;"/>
+                    <ui:Button text="Buy&#10;" name="SlingshotBuyButton" style="background-color: rgb(122, 122, 122); white-space: nowrap; width: auto; -unity-text-align: middle-center;"/>
                 </ui:VisualElement>
             </ui:ScrollView>
         </ui:Tab>
         <ui:Tab label="Celestial Object" name="CelestialOjectTab">
             <ui:ScrollView horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto" style="-unity-background-image-tint-color: rgba(0, 0, 0, 0); background-color: rgba(0, 0, 0, 0);">
                 <ui:VisualElement name="ShopSlot" style="flex-grow: 0; background-color: rgb(197, 197, 197); width: 230px; max-width: 230px;">
-                    <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
+                    <ui:VisualElement name="VisualElement" style="flex-grow: 1; flex-direction: row;">
                         <ui:Image source="project://database/Assets/Assets/Sprites/Asteroid.png?fileID=2800000&amp;guid=16315bea2785b4e4983ec576051c6e87&amp;type=3#Asteroid" name="UnitSprite" style="background-color: rgb(122, 122, 122); width: 69px;"/>
                         <ui:VisualElement style="flex-grow: 1;">
                             <ui:Label text="Stellar Nursery" name="UnitName" style="background-color: rgb(122, 122, 122); width: auto; -unity-text-align: upper-center;"/>
@@ -48,29 +48,29 @@
                         </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:Label text="Description" name="UnitDescription" style="background-color: rgb(122, 122, 122); -unity-text-align: upper-center;"/>
-                    <ui:Button text="Buy&#10;" name="UnitBuyButton" style="background-color: rgb(122, 122, 122); white-space: nowrap; width: auto; -unity-text-align: middle-center;"/>
+                    <ui:Button text="Buy" name="StellarNurseryBuyButton" style="background-color: rgb(122, 122, 122); white-space: nowrap; width: auto; -unity-text-align: middle-center;"/>
                 </ui:VisualElement>
                 <ui:VisualElement name="ShopSlot" style="flex-grow: 0; background-color: rgb(197, 197, 197); width: 230px; max-width: 230px;">
                     <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
                         <ui:Image source="project://database/Assets/Assets/Sprites/Asteroid.png?fileID=2800000&amp;guid=16315bea2785b4e4983ec576051c6e87&amp;type=3#Asteroid" name="UnitSprite" style="background-color: rgb(122, 122, 122); width: 69px;"/>
                         <ui:VisualElement style="flex-grow: 1;">
-                            <ui:Label text="Name" name="UnitName" style="background-color: rgb(122, 122, 122); width: auto; -unity-text-align: upper-center;"/>
+                            <ui:Label text="Star System" name="UnitName" selectable="false" focusable="false" style="background-color: rgb(122, 122, 122); width: auto; -unity-text-align: upper-center;"/>
                             <ui:Label text="Price" name="UnitPrice" style="background-color: rgb(122, 122, 122); width: auto; -unity-text-align: upper-center;"/>
                         </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:Label text="Description" name="UnitDescription" style="background-color: rgb(122, 122, 122); -unity-text-align: upper-center;"/>
-                    <ui:Button text="Buy&#10;" name="UnitBuyButton" style="background-color: rgb(122, 122, 122); white-space: nowrap; width: auto; -unity-text-align: middle-center;"/>
+                    <ui:Button text="Buy&#10;" name="StarSystemBuyButton" style="background-color: rgb(122, 122, 122); white-space: nowrap; width: auto; -unity-text-align: middle-center;"/>
                 </ui:VisualElement>
                 <ui:VisualElement name="ShopSlot" style="flex-grow: 0; background-color: rgb(197, 197, 197); width: 230px; max-width: 230px;">
                     <ui:VisualElement style="flex-grow: 1; flex-direction: row;">
                         <ui:Image source="project://database/Assets/Assets/Sprites/Asteroid.png?fileID=2800000&amp;guid=16315bea2785b4e4983ec576051c6e87&amp;type=3#Asteroid" name="UnitSprite" style="background-color: rgb(122, 122, 122); width: 69px;"/>
                         <ui:VisualElement style="flex-grow: 1;">
-                            <ui:Label text="Name" name="UnitName" style="background-color: rgb(122, 122, 122); width: auto; -unity-text-align: upper-center;"/>
+                            <ui:Label text="Nebula" name="UnitName" style="background-color: rgb(122, 122, 122); width: auto; -unity-text-align: upper-center;"/>
                             <ui:Label text="Price" name="UnitPrice" style="background-color: rgb(122, 122, 122); width: auto; -unity-text-align: upper-center;"/>
                         </ui:VisualElement>
                     </ui:VisualElement>
                     <ui:Label text="Description" name="UnitDescription" style="background-color: rgb(122, 122, 122); -unity-text-align: upper-center;"/>
-                    <ui:Button text="Buy&#10;" name="UnitBuyButton" style="background-color: rgb(122, 122, 122); white-space: nowrap; width: auto; -unity-text-align: middle-center;"/>
+                    <ui:Button text="Buy&#10;" name="NebulaBuyButton" style="background-color: rgb(122, 122, 122); white-space: nowrap; width: auto; -unity-text-align: middle-center;"/>
                 </ui:VisualElement>
             </ui:ScrollView>
         </ui:Tab>

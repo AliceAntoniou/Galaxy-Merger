@@ -1,6 +1,10 @@
 using Network;
+using System.Collections.Generic;
+using System.Linq.Expressions;
 using Unity.Netcode;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 /// <summary>Local object (not networked). Which entity sits on it comes from the server, see NetworkEntity.</summary>
 public class Tile : MonoBehaviour
@@ -17,6 +21,33 @@ public class Tile : MonoBehaviour
     public BlackHole Owner => blackhole;
     /// <summary>The Celestial Object standing on this tile (null if free). Set on every machine by NetworkEntity.</summary>
     public NetworkEntity Entity { get; private set; }
+
+    private UIDocument _document;
+
+    private List<Button> _shopButtons = new List<Button> ();
+
+    private void Awake()
+    {
+        _document = GetComponent<UIDocument>();
+
+        //to check if document is really the right one.
+        Debug.Log("UI is" +  _document);
+
+        _shopButtons = _document.rootVisualElement.Query<Button>().ToList();
+        for (int i = 0;  i < _shopButtons.Count; i++)
+        {
+            _shopButtons[i].RegisterCallback<ClickEvent>(SelectedUnit);
+        }
+    }
+
+    private void OnDisable()
+    {
+
+        for (int i = 0; i < _shopButtons.Count; i++)
+        {
+            _shopButtons[i].UnregisterCallback<ClickEvent>(SelectedUnit);
+        }
+    }
 
     public void Initialize(GridManager gridManager, BlackHole blackhole)
     {
@@ -68,5 +99,13 @@ public class Tile : MonoBehaviour
             if (entityType != EntityType.StarSystem) return; // planets go on a Star System
             manager.RequestAddPlanetRpc(new NetworkObjectReference(Entity.NetworkObject), selected);
         }
+    }
+
+    private void SelectedUnit(ClickEvent ev)
+    {
+        //switch (ev == _document.rootVisualElement.Q("StellarNurseryBuyButton")
+        //{
+
+        //}
     }
 }
