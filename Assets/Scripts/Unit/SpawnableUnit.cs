@@ -1,5 +1,6 @@
 using Network;
 using Unity.Netcode;
+using UnityEditor;
 using UnityEngine;
 
 /// <summary>
@@ -49,6 +50,7 @@ public class SpawnableUnit : NetworkBehaviour, IDamageable
     private NetworkEntity entity;
     private Rigidbody2D rb;
     private bool isDead;
+    private bool isAttackingEnemy = false;
 
     private BlackHole enemyBlackHole;
     private SpawnableUnit nearestEnemyUnit;
@@ -67,7 +69,7 @@ public class SpawnableUnit : NetworkBehaviour, IDamageable
         rb = GetComponent<Rigidbody2D>();
         if (unitCollider == null) unitCollider = GetComponent<Collider2D>();
 
-        rb.gravityScale = 0f;     // top-down
+        rb.gravityScale = 0f;
         rb.linearDamping = 0f;
 
         unitType = unitSO.unitType;
@@ -113,11 +115,18 @@ public class SpawnableUnit : NetworkBehaviour, IDamageable
 
         // --- attack (range units) ---
         IDamageable attackTarget = IsRanged ? GetAttackTarget(pos) : null;
+        
         if (attackTarget != null && Time.time >= nextAttack)
         {
             nextAttack = Time.time + 1f / Mathf.Max(0.01f, atkSpeed);
             attackTarget.TakeDamage(damage);       // TODO: projectile instead of an instant hit
             Debug.Log($"Attack target HP: {attackTarget.GetHp()}");
+
+            if (attackTarget.IsPlayer())
+            {
+                isAttackingEnemy = true;
+            }
+            
             if (isDead) return;
         }
 
@@ -155,7 +164,7 @@ public class SpawnableUnit : NetworkBehaviour, IDamageable
         nearestEnemyUnit = null;
         float best = float.MaxValue;
 
-        var filter = new ContactFilter2D { useLayerMask = true, layerMask = targetMask, useTriggers = false };
+        var filter = new ContactFilter2D { useLayerMask = true, layerMask = targetMask, useTriggers = true };
         int count = Physics2D.OverlapCircle(rb.position, detectionRange, filter, hits);
 
         for (int i = 0; i < count; i++)
@@ -204,12 +213,15 @@ public class SpawnableUnit : NetworkBehaviour, IDamageable
     /// <summary>Closest enemy unit within attack range, otherwise the enemy black hole if it is in range.</summary>
     private IDamageable GetAttackTarget(Vector2 pos)
     {
-        if (nearestEnemyUnit != null && DistanceTo(nearestEnemyUnit.unitCollider, pos) <= range)
+        float distNearestEnemyUnit = nearestEnemyUnit != null ? DistanceTo(nearestEnemyUnit.unitCollider, pos) : float.MaxValue;
+        float distEnemyBlackHole = enemyBlackHole != null ? DistanceTo(enemyBlackHole.GetComponent<Collider2D>(), pos) : float.MaxValue;
+
+        if (distNearestEnemyUnit <= range && !isAttackingEnemy)
             return nearestEnemyUnit;
 
-        if (enemyBlackHole != null && DistanceTo(enemyBlackHole.GetComponent<Collider2D>(), pos) <= range)
+        if (distEnemyBlackHole <= range)
             return enemyBlackHole;
-
+        
         return null;
     }
 
@@ -255,6 +267,11 @@ public class SpawnableUnit : NetworkBehaviour, IDamageable
     public int GetHp()
     {
         return health.Value;
+    }
+
+    public bool IsPlayer()
+    {
+        return false;
     }
 
     private void Die()

@@ -73,4 +73,9 @@ public class UnitBefore : ATeamBefore, IDamageable
     {
         return hp;
     }
+
+    public bool IsPlayer()
+    {
+        throw new System.NotImplementedException();
+    }
 }

@@ -19,5 +19,5 @@ MonoBehaviour:
   accelerationSpeed: 1
   maxSpeed: 2
   detectionRange: 10
-  range: 0
+  range: 1
   atkSpeed: 1
