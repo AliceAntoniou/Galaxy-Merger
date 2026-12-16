@@ -1,5 +1,6 @@
 using Network;
 using Unity.Netcode;
+using UnityEditor;
 using UnityEngine;
 
 /// <summary>
@@ -115,8 +116,6 @@ public class SpawnableUnit : NetworkBehaviour, IDamageable
         // --- attack (range units) ---
         IDamageable attackTarget = IsRanged ? GetAttackTarget(pos) : null;
         
-        Debug.Log(attackTarget != null ? $"Attack target: {attackTarget.GetType().Name}" : "No attack target");
-        
         if (attackTarget != null && Time.time >= nextAttack)
         {
             nextAttack = Time.time + 1f / Mathf.Max(0.01f, atkSpeed);
@@ -165,7 +164,7 @@ public class SpawnableUnit : NetworkBehaviour, IDamageable
         nearestEnemyUnit = null;
         float best = float.MaxValue;
 
-        var filter = new ContactFilter2D { useLayerMask = true, layerMask = targetMask, useTriggers = false };
+        var filter = new ContactFilter2D { useLayerMask = true, layerMask = targetMask, useTriggers = true };
         int count = Physics2D.OverlapCircle(rb.position, detectionRange, filter, hits);
 
         for (int i = 0; i < count; i++)
@@ -216,7 +215,7 @@ public class SpawnableUnit : NetworkBehaviour, IDamageable
     {
         float distNearestEnemyUnit = nearestEnemyUnit != null ? DistanceTo(nearestEnemyUnit.unitCollider, pos) : float.MaxValue;
         float distEnemyBlackHole = enemyBlackHole != null ? DistanceTo(enemyBlackHole.GetComponent<Collider2D>(), pos) : float.MaxValue;
-        
+
         if (distNearestEnemyUnit <= range && !isAttackingEnemy)
             return nearestEnemyUnit;
 

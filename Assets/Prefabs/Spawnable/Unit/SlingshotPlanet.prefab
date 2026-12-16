@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 4099324153341664349}
   - component: {fileID: -642848827985586778}
   - component: {fileID: 6409182696021857229}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: SlingshotPlanet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50,7 +50,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3375015022
+  GlobalObjectIdHash: 3265894841
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -219,7 +219,7 @@ MonoBehaviour:
   unitCollider: {fileID: 3568971598086940213}
   targetMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 768
   scanInterval: 0.2
   knockbackPerDamage: 1
 --- !u!114 &6409182696021857229
