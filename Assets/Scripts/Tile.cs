@@ -22,33 +22,7 @@ public class Tile : MonoBehaviour
     /// <summary>The Celestial Object standing on this tile (null if free). Set on every machine by NetworkEntity.</summary>
     public NetworkEntity Entity { get; private set; }
 
-    private UIDocument _document;
-
-    private List<Button> _shopButtons = new List<Button> ();
-
-    private void Awake()
-    {
-        _document = GetComponent<UIDocument>();
-
-        //to check if document is really the right one.
-        Debug.Log("UI is" +  _document);
-
-        _shopButtons = _document.rootVisualElement.Query<Button>().ToList();
-        for (int i = 0;  i < _shopButtons.Count; i++)
-        {
-            _shopButtons[i].RegisterCallback<ClickEvent>(SelectedUnit);
-        }
-    }
-
-    private void OnDisable()
-    {
-
-        for (int i = 0; i < _shopButtons.Count; i++)
-        {
-            _shopButtons[i].UnregisterCallback<ClickEvent>(SelectedUnit);
-        }
-    }
-
+    public static ShopEvent shop { get; private set; }
     public void Initialize(GridManager gridManager, BlackHole blackhole)
     {
         this.gridManager = gridManager;
@@ -78,34 +52,28 @@ public class Tile : MonoBehaviour
         return entityType;
     }
 
-    private void OnMouseDown()
+    public void SpawnEntity(EntityType entityType)
     {
-        Debug.Log("Tile clicked: " + gridPosition + ", EntityType: " + entityType);
-
         // Only the owner of this galaxy can build on it. The server re-validates anyway.
         if (blackhole == null || !blackhole.IsLocalHuman) return;
 
-        var selected = BuildMenuUI.Selected;
         var manager = NetworkEntityManager.Instance;
-        if (selected == EntityType.None || manager == null) return;
+        if (entityType == EntityType.None || manager == null) return;
 
-        if (selected.IsCelestial())
+        if (entityType.IsCelestial())
         {
             if (entityType != EntityType.None) return; // already occupied
-            manager.RequestPlaceRpc(selected, new Vector2Int(gridPosition.x, gridPosition.y));
+            manager.RequestPlaceRpc(entityType, new Vector2Int(gridPosition.x, gridPosition.y));
         }
-        else if (selected.IsPlanet())
+        else if (entityType.IsPlanet())
         {
             if (entityType != EntityType.StarSystem) return; // planets go on a Star System
-            manager.RequestAddPlanetRpc(new NetworkObjectReference(Entity.NetworkObject), selected);
+            manager.RequestAddPlanetRpc(new NetworkObjectReference(Entity.NetworkObject), entityType);
         }
     }
 
-    private void SelectedUnit(ClickEvent ev)
+    private void OnMouseDown()
     {
-        //switch (ev == _document.rootVisualElement.Q("StellarNurseryBuyButton")
-        //{
-
-        //}
+        shop.ShowShop();
     }
 }

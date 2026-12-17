@@ -460,6 +460,7 @@ GameObject:
   m_Component:
   - component: {fileID: 278198422}
   - component: {fileID: 278198421}
+  - component: {fileID: 278198423}
   m_Layer: 5
   m_Name: ShopUI
   m_TagString: Untagged
@@ -505,6 +506,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &278198423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 278198420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca73b8c25f4b335498b25db38be04412, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopEvent
 --- !u!1 &334379823
 GameObject:
   m_ObjectHideFlags: 0
