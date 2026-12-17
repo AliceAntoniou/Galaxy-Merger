@@ -13,6 +13,8 @@ public class Tile : MonoBehaviour
     [Tooltip("Tick only if you do NOT use TileClickInput (legacy OnMouseDown).")]
     [SerializeField] private bool useOnMouseDown = true;
 
+    private ShopEvent shopEvent;
+
     private GridManager gridManager;
     private BlackHole blackhole;
 
@@ -22,7 +24,11 @@ public class Tile : MonoBehaviour
     /// <summary>The Celestial Object standing on this tile (null if free). Set on every machine by NetworkEntity.</summary>
     public NetworkEntity Entity { get; private set; }
 
-    public static ShopEvent shop { get; private set; }
+    private void Start()
+    {
+        shopEvent = ShopEvent.instance;
+    }
+
     public void Initialize(GridManager gridManager, BlackHole blackhole)
     {
         this.gridManager = gridManager;
@@ -64,16 +70,19 @@ public class Tile : MonoBehaviour
         {
             if (entityType != EntityType.None) return; // already occupied
             manager.RequestPlaceRpc(entityType, new Vector2Int(gridPosition.x, gridPosition.y));
+            Debug.Log("Already Occupied");
         }
         else if (entityType.IsPlanet())
         {
             if (entityType != EntityType.StarSystem) return; // planets go on a Star System
             manager.RequestAddPlanetRpc(new NetworkObjectReference(Entity.NetworkObject), entityType);
+            Debug.Log("planets go on a Star System");
         }
     }
 
     private void OnMouseDown()
     {
-        shop.ShowShop();
+        shopEvent.SetTile(this);
+        shopEvent.ShowShop();
     }
 }

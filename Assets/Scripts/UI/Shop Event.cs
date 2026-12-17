@@ -6,6 +6,8 @@ using UnityEngine.UIElements;
 
 public class ShopEvent : MonoBehaviour
 {
+    public static ShopEvent instance;
+    
     private UIDocument _document;
 
     private List<Button> _shopButtons = new List<Button>();
@@ -14,6 +16,15 @@ public class ShopEvent : MonoBehaviour
 
     private void Awake()
     {
+        if (instance == null)
+        {
+            instance = this;
+        }
+        else
+        {
+            Destroy(this);
+        }
+
         _document = GetComponent<UIDocument>();
 
         //to check if document is really the right one.
@@ -26,6 +37,11 @@ public class ShopEvent : MonoBehaviour
         }
 
         HideShop();
+    }
+
+    public void SetTile(Tile tile)
+    {
+        Tile = tile;
     }
 
     private void OnDisable()
@@ -45,26 +61,32 @@ public class ShopEvent : MonoBehaviour
             {
                 case "AsteroidBeltBuyButton":
                     Tile.SpawnEntity(EntityType.AsteroidBelt);
+                    Debug.Log("placed AsteroidBelt");
                     HideShop();
                     break;
                 case "FrozenBeltBuyButton":
                     Tile.SpawnEntity(EntityType.FrozenBelt);
+                    Debug.Log("placed FrozenBelt");
                     HideShop();
                     break;
                 case "SlingshotBuyButton":
                     Tile.SpawnEntity(EntityType.SlingshotPlanet);
+                    Debug.Log("placed SlingShot");
                     HideShop();
                     break;
                 case "StellarNurseryBuyButton":
                     Tile.SpawnEntity(EntityType.StellarNursery);
+                    Debug.Log("placed StellarNursery");
                     HideShop();
                     break;
                 case "StarSystemBuyButton":
                     Tile.SpawnEntity(EntityType.StarSystem);
+                    Debug.Log("placed StarSystem");
                     HideShop();
                     break;
                 case "NebulaBuyButton":
                     Tile.SpawnEntity(EntityType.Nebula);
+                    Debug.Log("placed Nebula");
                     HideShop();
                     break;
             }
