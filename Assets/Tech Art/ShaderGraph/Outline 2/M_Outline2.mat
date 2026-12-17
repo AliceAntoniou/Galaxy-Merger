@@ -50,7 +50,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Opacity: 0.1
+    - _Opacity: 0.4
     - _RingWidth: 0
     - _Softness: 0.08
     m_Colors:
