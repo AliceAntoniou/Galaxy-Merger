@@ -1,5 +1,5 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:TabView name="TabView">
+    <ui:TabView name="TabView" style="align-self: center;">
         <ui:Tab label="Planet" name="PlanetTab" style="background-color: rgba(192, 192, 192, 0); -unity-background-image-tint-color: rgba(255, 255, 255, 0);">
             <ui:ScrollView horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto" style="-unity-background-image-tint-color: rgba(0, 0, 0, 0);">
                 <ui:VisualElement name="ShopSlot" style="flex-grow: 0; background-color: rgb(197, 197, 197); width: 230px; max-width: 230px; align-self: auto;">

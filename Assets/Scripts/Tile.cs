@@ -13,6 +13,8 @@ public class Tile : MonoBehaviour
     [Tooltip("Tick only if you do NOT use TileClickInput (legacy OnMouseDown).")]
     [SerializeField] private bool useOnMouseDown = true;
 
+    public int blackHoleSlot;
+
     private ShopEvent shopEvent;
 
     private GridManager gridManager;
@@ -34,6 +36,9 @@ public class Tile : MonoBehaviour
         this.gridManager = gridManager;
         this.blackhole = blackhole;
         this.gridPosition = gridManager.GetGridPosition(this);
+
+        Debug.Log(blackhole.Slot.Value);
+        Debug.Log(gridPosition);
     }
 
     public void SetEntity(NetworkEntity entity)
@@ -58,24 +63,33 @@ public class Tile : MonoBehaviour
         return entityType;
     }
 
-    public void SpawnEntity(EntityType entityType)
+    public void SpawnEntity(EntityType EntityType)
     {
         // Only the owner of this galaxy can build on it. The server re-validates anyway.
+        Debug.Log("shit");
+        Debug.Log(blackhole.Slot.Value);
+        Debug.Log(blackhole.IsLocalHuman);
         if (blackhole == null || !blackhole.IsLocalHuman) return;
 
         var manager = NetworkEntityManager.Instance;
-        if (entityType == EntityType.None || manager == null) return;
+        if (EntityType == EntityType.None || manager == null) return;
+        Debug.Log("through");
 
-        if (entityType.IsCelestial())
+        Debug.Log(EntityType);
+
+        if (EntityType.IsCelestial())
         {
+            Debug.Log("celestial");
+            Debug.Log(EntityType);
             if (entityType != EntityType.None) return; // already occupied
-            manager.RequestPlaceRpc(entityType, new Vector2Int(gridPosition.x, gridPosition.y));
+            Debug.Log("whatever");
+            manager.RequestPlaceRpc(EntityType, new Vector2Int(gridPosition.x, gridPosition.y));
             Debug.Log("Already Occupied");
         }
-        else if (entityType.IsPlanet())
+        else if (EntityType.IsPlanet())
         {
             if (entityType != EntityType.StarSystem) return; // planets go on a Star System
-            manager.RequestAddPlanetRpc(new NetworkObjectReference(Entity.NetworkObject), entityType);
+            manager.RequestAddPlanetRpc(new NetworkObjectReference(Entity.NetworkObject), EntityType);
             Debug.Log("planets go on a Star System");
         }
     }

@@ -85,6 +85,7 @@ public class ShopEvent : MonoBehaviour
                     HideShop();
                     break;
                 case "NebulaBuyButton":
+                    Debug.Log(Tile.transform.position);
                     Tile.SpawnEntity(EntityType.Nebula);
                     Debug.Log("placed Nebula");
                     HideShop();
