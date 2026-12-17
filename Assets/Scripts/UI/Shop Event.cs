@@ -70,7 +70,7 @@ public class ShopEvent : MonoBehaviour
                     HideShop();
                     break;
                 case "SlingshotBuyButton":
-                    Tile.SpawnEntity(EntityType.SlingshotPlanet);
+                    Tile.SpawnEntity(EntityType.SlingshotPlanetSpawner);
                     Debug.Log("placed SlingShot");
                     HideShop();
                     break;
