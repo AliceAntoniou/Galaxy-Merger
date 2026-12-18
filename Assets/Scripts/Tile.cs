@@ -94,9 +94,14 @@ public class Tile : MonoBehaviour
         }
     }
 
-    private void OnMouseDown()
+    //private void OnMouseDown()
+    //{
+    //    shopEvent.SetTile(this);
+    //    shopEvent.ShowShop();
+    //}
+
+    private void OnMouseOver()
     {
         shopEvent.SetTile(this);
-        shopEvent.ShowShop();
     }
 }

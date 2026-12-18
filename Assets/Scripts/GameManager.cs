@@ -121,4 +121,8 @@ public class GameManager : NetworkBehaviour
     {
         return blackHoles;
     }
+    public void RightClickShop()
+    {
+        ShopEvent.instance.ShowShop();
+    }
 }
